@@ -1,0 +1,10 @@
+# ByteTrack cho camera Songridan (dieu chinh tu mac dinh Ultralytics).
+# Luu y: run.py goi YOLO voi conf thap (0.1) de ByteTrack nhan duoc box diem thap
+# cho lan ghep thu hai - day la diem manh cua ByteTrack khi nguoi bi xe che mot phan.
+tracker_type: bytetrack
+track_high_thresh: 0.3    # box >= nguong nay vao lan ghep thu nhat
+track_low_thresh: 0.1     # box giua low va high vao lan ghep thu hai
+new_track_thresh: 0.4     # chi sinh track moi khi box du chac, giam track rac
+track_buffer: 60          # giu track bi mat ~2.4s (25fps) de nguoi bi xe che khong doi ID
+match_thresh: 0.8
+fuse_score: True

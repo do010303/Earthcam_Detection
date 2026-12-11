@@ -233,19 +233,23 @@ Mosaic, lật ngang, đổi HSV (giả lập thay đổi ánh sáng), scale, là
 - **Kịch bản bảo vệ đề xuất**: khi thầy bấm giờ, chương trình vừa đếm trực tiếp vừa **ghi lại đúng đoạn video đó**. Thầy đếm tay trên cùng đoạn. Nếu có tranh cãi, tua lại video kết quả để đối chiếu từng lần đếm.
 - Chuẩn bị trước: vạch đã cấu hình sẵn cho camera chính và dự phòng, kiểm tra mạng, có sẵn video demo ghi trước phòng khi luồng sập.
 
-## 9. Lộ trình (khoảng 7 tuần, co giãn theo hạn nộp)
+## 9. Lộ trình (cập nhật 11/12/2026, hạn 25/12, làm trên Windows)
 
-| Tuần | Việc | Kết quả |
+Code của toàn bộ pipeline đã viết sẵn (xem README). Đầu vào chỉ dùng **video quay màn hình**. Việc còn lại chủ yếu là quay, gán nhãn, train và đánh giá.
+
+| Ngày | Việc | Kết quả |
 |---|---|---|
-| 1 | **Xong 06/10**: chốt yêu cầu, chốt camera Songridan-gil, dựng công cụ quay. Còn lại: quay 2-3 phiên thử, xin thầy video mẫu | Mục 1.4, mục 2, `src/capture.py` |
-| 2 | Baseline: YOLO pretrained + ByteTrack + luật cắt vạch, chạy trên clip thử | Pipeline chạy được đầu-cuối, sai số baseline |
-| 3 | Thu đủ dữ liệu các điều kiện, đếm tay bộ clip đếm | 12-16 phiên, 10-15 clip có số đếm tay |
-| 4 | Gán nhãn bán tự động, chia tập theo phiên | Bộ dữ liệu 1500-3000 ảnh |
-| 5 | Fine-tune, so sánh model và tracker, tinh chỉnh luật đếm | Bảng thí nghiệm, model tốt nhất |
-| 6 | Tối ưu (TensorRT FP16/INT8), dựng ứng dụng, chạy thử trực tiếp nhiều khung giờ | Ứng dụng demo, bảng tốc độ |
-| 7 | Phân tích lỗi, vòng bổ sung dữ liệu, viết báo cáo, slide, tập bảo vệ | Báo cáo, slide, video demo |
+| 11-12/12 | Cài Windows (`setup_windows.ps1`), quay thử 1 phút, hỏi thầy cách quay hoặc xin video mẫu, quay 2-3 phiên đầu | Máy chạy được |
+| 13-15/12 | Baseline `run.py` với model COCO trên các phiên đầu, xem video kết quả, chỉnh vùng detect và vùng trễ | Sai số baseline. **Mốc 15/12**: nếu người quá nhỏ thì đổi sang vạch dưới bên trái |
+| 12-17/12 | Quay song song mỗi ngày 2 phiên, mỗi phiên 15 phút, phủ đủ sáng, trưa, chiều, tối, đêm, cuối tuần (14-15/12) | 8-10 phiên train và 2-3 phiên dành cho đếm |
+| 16-17/12 | `cut_clips` và `manual_count` (6-8 clip); `extract_frames`, `autolabel`, `label_fix` | 800-1200 ảnh có nhãn, `gt.csv` |
+| 18-19/12 | `make_dataset`, train s960, n960, s640; `evaluate_count` cho COCO và fine-tune, ByteTrack và BoT-SORT | Bảng thí nghiệm. **Mốc 19/12**: chưa đạt 5% thì tập trung xử lý lỗi luật đếm |
+| 20-21/12 | Phân tích lỗi trên video kết quả, gán nhãn bổ sung 1 vòng, train lại | Sai số cuối |
+| 22/12 | `benchmark` (pt, FP16, ONNX), chạy thử `app.py` trên video quay mới | Bảng tốc độ, demo |
+| 23-24/12 | Báo cáo, slide, video demo dự phòng, tập bảo vệ | Nộp |
+| 25/12 | Dự phòng | |
 
-Tuần 2 làm baseline trước khi gán nhãn là có chủ đích: biết sớm camera có khả thi không, và biết lỗi nằm ở đâu để gán nhãn đúng chỗ.
+Bỏ so với kế hoạch gốc: INT8, pruning, distillation, MOTA/IDF1, ablation 5 tracker (giữ 2), vòng bổ sung dữ liệu thứ 2-3. Ghi các phần này vào mục hướng phát triển trong báo cáo.
 
 ## 10. Cấu trúc thư mục
 
@@ -258,14 +262,22 @@ Project Earthcam/
 │   ├── dataset/        # images + labels định dạng YOLO, data.yaml
 │   └── count_clips/    # clip đếm + ground_truth.csv
 ├── src/
-│   ├── capture.py      # quay màn hình / đọc stream
+│   ├── capture.py        # quay màn hình
+│   ├── common.py         # cảnh: vùng video, vạch, vùng detect; đọc video; vẽ
+│   ├── scene.py          # đặt vạch bằng chuột cho từng video
+│   ├── counter.py        # luật đếm cắt vạch
+│   ├── run.py            # pipeline detect + track + count
+│   ├── cut_clips.py      # cắt bộ clip đếm
+│   ├── manual_count.py   # đếm tay làm ground truth
 │   ├── extract_frames.py
-│   ├── autolabel.py    # gán nhãn sơ bộ bằng model lớn
+│   ├── autolabel.py      # gán nhãn sơ bộ bằng model lớn
+│   ├── label_fix.py      # sửa nhãn
+│   ├── make_dataset.py   # chia tập theo phiên
 │   ├── train.py
-│   ├── counter.py      # luật đếm cắt vạch
-│   ├── run.py          # pipeline detect + track + count
 │   ├── evaluate_count.py
-│   └── app.py          # giao diện demo
+│   ├── benchmark.py
+│   └── app.py            # giao diện demo
+├── tests/test_counter.py
 ├── configs/            # line.json theo camera, bytetrack.yaml
 ├── runs/               # kết quả train
 └── report/

@@ -1,47 +1,52 @@
 # Earthcam Detection
 
-Project môn Trí tuệ nhân tạo và ứng dụng: đếm số người đi bộ đi qua một vạch qua đường trên luồng EarthCam Songridan-gil (Seoul), có phân biệt chiều.
+Project môn Trí tuệ nhân tạo và ứng dụng: đếm số người đi bộ đi qua vạch qua đường trên camera EarthCam Songridan-gil (Seoul), có phân biệt chiều. Đầu vào là **video quay màn hình**. Kế hoạch đầy đủ ở [PLAN.md](PLAN.md).
 
-Kế hoạch đầy đủ: [PLAN.md](PLAN.md). Hiện mới có phần thu dữ liệu.
+Máy chạy chính là **Windows**. Tất cả lệnh dưới đây gõ trong PowerShell, tại thư mục project, sau khi đã chạy `.\.venv\Scripts\activate`.
 
-## Cài đặt
+## 1. Cài đặt (một lần)
 
-Cần Python 3.9 trở lên và ffmpeg.
+1. Cập nhật driver NVIDIA. Cài Python 3.11 từ python.org (tick "Add to PATH") và Git for Windows.
+2. Copy thư mục `data/` từ máy cũ sang (thư mục này không có trên git).
+3. Chạy:
+   ```powershell
+   Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+   .\setup_windows.ps1
+   ```
+   Script cài ffmpeg, tạo `.venv`, cài PyTorch CUDA và thư viện, sau đó chạy test luật đếm. Phải thấy dòng `CUDA True` và 9 dòng `OK`.
 
-**Windows**
-```
-winget install Gyan.FFmpeg
-pip install -r requirements.txt
-```
-Mở lại terminal sau khi cài ffmpeg để nhận PATH.
+Trước khi quay: cắm sạc, tắt chế độ ngủ, bật Do Not Disturb, tạm dừng Windows Update, Display scale 100%, Chrome toàn màn hình 1920x1080. Nếu video quay ra bị đen, tắt "Hardware acceleration" trong Chrome.
 
-**Ubuntu (X11)**
-```
-sudo apt install ffmpeg x11-utils
-```
+## 2. Quy trình
 
-## Quay dữ liệu
+| Bước | Lệnh | Ra |
+|---|---|---|
+| Quay phiên (sáng, trưa, chiều, đêm, cuối tuần) | `python src/capture.py screen --cam songridan --minutes 15 --delay 10` | `data/raw/songridan/*.mkv` |
+| Đặt vạch cho video không quay toàn màn hình | `python src/scene.py <video>` | `<video>.scene.json` |
+| Baseline (model COCO, chưa train) | `python src/run.py <video> --show` | `runs/count/<tên>/` |
+| Cắt clip đếm từ phiên **riêng** | `python src/cut_clips.py <phien.mkv> --len 300 --n 2` | `data/count_clips/` |
+| Đếm tay clip | `python src/manual_count.py <clip>` | `<clip>.gt.csv` |
+| Trích frame (bỏ phiên đếm) | `python src/extract_frames.py data\raw\songridan --every 1.5` | `data/frames/<phiên>/images` |
+| Gán nhãn sơ bộ | `python src/autolabel.py` | `data/frames/<phiên>/labels` |
+| Sửa nhãn | `python src/label_fix.py data\frames\<phiên>` | nhãn đã sửa |
+| Tạo dataset, chia theo phiên | `python src/make_dataset.py --degrade 0.3` | `data/dataset/data.yaml` |
+| Train | `python src/train.py --model yolo26s.pt --imgsz 960 --name s960` | `runs/train/s960/weights/best.pt` |
+| mAP tập test | `python src/train.py --test runs\train\s960\weights\best.pt --name s960` | `runs/test/s960/metrics.json` |
+| Chấm sai số đếm | `python src/evaluate_count.py data\count_clips --model runs\train\s960\weights\best.pt --name s960` | `runs/eval/s960/report.md` |
+| Bảng tốc độ | `python src/benchmark.py runs\train\s960\weights\best.pt --video <clip>` | `runs/bench/bench.md` |
+| Demo lúc bảo vệ | `python src/app.py` | giao diện |
 
-Trên Windows gõ `python`, trên Linux gõ `python3`.
+## 3. Các file
 
-```
-python src/capture.py list
-python src/capture.py screen --cam songridan --minutes 15 --delay 10
-python src/capture.py screen --cam songridan --minutes 15 --delay 10 --pick
-python src/capture.py stream --cam songridan --minutes 15
-python src/capture.py snapshot --cam songridan
-```
+- `src/common.py`: cấu hình cảnh (vùng video, vạch, vùng detect), đọc video, vẽ.
+- `src/counter.py`: **luật đếm cắt vạch** (lõi). Test ở `tests/test_counter.py`.
+- `src/run.py`: cắt vùng detect, chạy YOLO, ByteTrack, đếm, ghi video kết quả, `events.csv` và `summary.json`.
+- `configs/line_songridan.json`: vạch A-B, vùng detect, vùng trễ, tên chiều. `configs/bytetrack.yaml`, `configs/botsort.yaml`: tracker.
 
-- `screen`: quay màn hình. Trong lúc đếm ngược, chuyển sang trình duyệt và bật trình phát toàn màn hình.
-- `screen --pick`: chỉ quay một cửa sổ. Linux: click vào cửa sổ. Windows: cửa sổ đang ở trên cùng khi hết đếm ngược.
-- `stream`: đọc thẳng luồng, không chiếm màn hình.
-- Dừng sớm bằng Ctrl+C. Thêm `--tag mua` hoặc `--tag cuoituan` để ghi chú.
+## 4. Lúc bảo vệ
 
-Video và file thông tin phiên nằm ở `data/raw/<camera>/`. Thư mục `data/` không đưa lên git.
-
-## Cấu hình
-
-- `configs/cameras.json`: danh sách camera.
-- `configs/line_songridan.json`: vạch đếm, tên hai chiều, luật đếm.
+1. Mở `python src/app.py`, chọn video thầy quay.
+2. Bấm **Đặt vạch**, kéo chọn vùng video EarthCam (bỏ thanh trình duyệt), kiểm tra vạch rồi bấm ENTER.
+3. Điền đoạn cần đếm, bấm **Đếm**. Kết quả có số đếm từng chiều, video có vẽ, `events.csv` ghi thời điểm từng lượt để đối chiếu với số đếm tay của thầy.
 
 Video chỉ dùng cho mục đích học tập, không phát tán lại.

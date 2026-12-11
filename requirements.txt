@@ -1,1 +1,10 @@
+# PyTorch ban CUDA cai RIENG truoc (xem setup_windows.ps1):
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu124
+ultralytics>=8.4
+opencv-python
+numpy
+lap                 # ByteTrack ghep cap (Hungarian)
+onnx
+onnxslim
+onnxruntime-gpu     # benchmark.py dinh dang onnx
 tzdata; platform_system == "Windows"

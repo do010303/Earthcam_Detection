@@ -1,8 +1,29 @@
 {
   "cam": "songridan",
-  "ref_size": [1280, 720],
-  "line_px": {"A": [565, 329], "B": [770, 413]},
-  "line_norm": {"A": [0.4414, 0.4569], "B": [0.6016, 0.5736]},
+  "ref_size": [
+    1280,
+    720
+  ],
+  "line_px": {
+    "A": [
+      565,
+      329
+    ],
+    "B": [
+      770,
+      413
+    ]
+  },
+  "line_norm": {
+    "A": [
+      0.4414,
+      0.4569
+    ],
+    "B": [
+      0.6016,
+      0.5736
+    ]
+  },
   "directions": {
     "toi_nha_hang": "tu goc quan ca phe (ben trai khung hinh) sang via he nha hang (phia xa)",
     "ve_quan_ca_phe": "tu via he nha hang sang goc quan ca phe (ben trai khung hinh)"
@@ -12,5 +33,19 @@
     "count_once": true,
     "max_error": 0.05
   },
-  "note": "line_norm tinh theo vung video (khong tinh giao dien trinh duyet). Voi video quay man hinh, nhan voi kich thuoc vung video thuc te."
+  "note": "line_norm tinh theo vung video (khong tinh giao dien trinh duyet). Voi video quay man hinh, nhan voi kich thuoc vung video thuc te.",
+  "det_roi_norm": [
+    0.25,
+    0.22,
+    0.85,
+    0.75
+  ],
+  "band_norm": 0.012,
+  "sign_to_direction": {
+    "+-": "toi_nha_hang",
+    "-+": "ve_quan_ca_phe"
+  },
+  "note_det_roi": "Vung cat ra dua vao YOLO, chuan hoa theo vung video. Rong hon vach nhieu de track on dinh truoc va sau khi cat.",
+  "note_sign": "Dau tich co huong (B-A)x(P-A) trong toa do anh: phia quan ca phe la +, phia nha hang la -.",
+  "end_margin": 0.02
 }
