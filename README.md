@@ -6,14 +6,15 @@ Máy chạy chính là **Windows**. Tất cả lệnh dưới đây gõ trong Po
 
 ## 1. Cài đặt (một lần)
 
+Chuyển từ máy Linux bằng file zip: xem [WINDOWS_GUIDE.md](WINDOWS_GUIDE.md).
+
 1. Cập nhật driver NVIDIA. Cài Python 3.11 từ python.org (tick "Add to PATH") và Git for Windows.
 2. Copy thư mục `data/` từ máy cũ sang (thư mục này không có trên git).
 3. Chạy:
    ```powershell
-   Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
-   .\setup_windows.ps1
+   powershell -ExecutionPolicy Bypass -File .\setup_windows.ps1
    ```
-   Script cài ffmpeg, tạo `.venv`, cài PyTorch CUDA và thư viện, sau đó chạy test luật đếm. Phải thấy dòng `CUDA True` và 9 dòng `OK`.
+   Script cài ffmpeg, tạo `.venv`, cài PyTorch CUDA và thư viện, chạy test luật đếm, rồi chạy thử 20 giây trên GPU. Phải thấy dòng `CUDA True` và 11 dòng `OK`.
 
 Trước khi quay: cắm sạc, tắt chế độ ngủ, bật Do Not Disturb, tạm dừng Windows Update, Display scale 100%, Chrome toàn màn hình 1920x1080. Nếu video quay ra bị đen, tắt "Hardware acceleration" trong Chrome.
 

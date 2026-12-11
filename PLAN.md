@@ -171,6 +171,37 @@ Xử lý lỗi đã biết:
 - **Nhóm người dính nhau**: đặt vạch ở chỗ thoáng, góc nhìn rõ nhất.
 - **Rớt frame**: luôn xử lý với bước frame cố định (ví dụ mọi frame thứ 2), không bỏ ngẫu nhiên.
 
+### 3.5 Ghi chú từ lần chạy thử đầu tiên (11/12/2026)
+
+Chạy baseline (YOLO26s COCO + ByteTrack) trên clip khảo sát 4 phút: 11 lượt, khoảng 40-50 fps. Xem bằng mắt thấy khá đúng.
+
+**ByteTrack cấp ID như thế nào** (cần giải thích trong báo cáo và khi bảo vệ):
+1. Kalman filter dự đoán vị trí mới của mỗi track.
+2. Ghép lần 1: box có độ tin cậy ≥ 0.3 ghép với vị trí dự đoán theo IoU, dùng Hungarian. Ghép được thì giữ ID cũ.
+3. Ghép lần 2: track còn lại ghép với box độ tin cậy 0.1-0.3. Người bị che một nửa vẫn giữ được ID.
+4. Track không ghép được thì chuyển sang trạng thái "mất", được giữ 60 frame (`track_buffer`) để chờ ghép lại.
+5. Box có độ tin cậy ≥ 0.4 mà không khớp track nào thì nhận **ID mới = bộ đếm toàn cục + 1**.
+
+**Vì sao ID của một người nhảy, ví dụ từ 160 lên 170:** track bị đứt (bị che lâu, YOLO bỏ sót vài frame, box co giãn mạnh, hai người sát nhau) nên người đó nhận ID mới. Khoảng nhảy lớn vì cả video dùng chung một bộ đếm: người khác, xe đạp, xe máy và box nhiễu ngắn đã lấy các số ở giữa.
+
+**Đổi ID chỉ gây sai số khi xảy ra sát vạch:**
+- Đổi ID ở xa vạch: ID mới vẫn cắt vạch, nên được đếm đúng 1 lần.
+- Đổi ID sau khi đã qua vạch: ID mới không đổi phía, nên không bị đếm đôi.
+- Đổi ID trong vùng sát vạch: gây **đếm hụt**. `counter.py` xử lý bằng cách nối ID mới vào track cũ chưa đếm ở gần đó, khi đó màn hình hiển thị ID cũ. Clip thử có 13 lần nối.
+
+**Lỗi đã gặp và đã sửa:**
+| Lỗi | Biểu hiện | Cách sửa |
+|---|---|---|
+| Xe che chân | Box chỉ còn đầu và thân, điểm chân nhảy sang bên kia vạch, đếm sai (t≈95.8 giây) | Box đột ngột thấp hơn 75% chiều cao trung vị thì lấy chân = đỉnh box + chiều cao trung vị |
+| Nối ID nhầm người | Nối vào track đã đếm làm hai người đi cạnh nhau chỉ tính 1 | Chỉ nối khi ID mới sinh sát vạch (trong 6 lần vùng trễ) và track cũ chưa đếm |
+| Video frame rate thay đổi | Luồng ghi 20 fps nhưng thực tế khoảng 15 fps, thời gian lệch 25% | Dùng timestamp thật của từng frame (`CAP_PROP_POS_MSEC`), tua theo ms |
+
+**Còn mở:**
+- t≈10.5 giây trên clip khảo sát p01: hai người đi sát nhau qua vạch. Bản chạy trên clip cắt đếm được 2, chạy cả file chỉ đếm 1. Có thể đang đếm hụt (lỗi nhóm người dính nhau). Cần đếm tay để xác nhận.
+- Chưa có thống kê số lần đổi ID trong `summary.json`. Nên thêm để so sánh ByteTrack với BoT-SORT và model COCO với model fine-tune.
+- Cách giảm đổi ID: fine-tune YOLO (hiệu quả nhất), tăng `track_buffer` lên 90-120, so sánh với BoT-SORT.
+- Video kết quả ghi theo fps trong metadata nên phát nhanh hơn thực tế. Lấy số `t=` trên hình làm mốc thời gian.
+
 ## 4. Dữ liệu (bài giảng 7.1, bước 2)
 
 ### 4.1 Thu thập
