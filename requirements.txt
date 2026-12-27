@@ -1,5 +1,5 @@
 # PyTorch ban CUDA cai RIENG truoc (xem setup_windows.ps1):
-#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu124
+#   pip install torch==2.14.1 torchvision==0.29.1 --index-url https://download.pytorch.org/whl/cu130
 ultralytics>=8.4
 opencv-python
 numpy

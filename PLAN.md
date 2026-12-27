@@ -77,7 +77,8 @@ python3 src/capture.py stream --cam songridan --minutes 15    # đọc thẳng l
 - Mỗi phiên sinh file `.mkv` và file `.json` ghi giờ quay, giờ tại camera, buổi (sáng/trưa/chiều/đêm), vùng quay, fps. Tên file có sẵn buổi để chia tập theo phiên.
 - Chế độ `screen` quay 25 fps, không quay con trỏ chuột. Luôn để trình phát **toàn màn hình 1920x1080** để mọi phiên giống nhau.
 - Chế độ `stream` giữ nguyên chất lượng gốc, khoảng 100 MB cho 15 phút, tự nối lại khi luồng đứt. Dùng khi không tiện để máy quay màn hình.
-- **Đã chốt (06/10/2026): đầu vào lúc bảo vệ là video thầy tự quay màn hình.** Vì vậy dữ liệu train chủ yếu phải là video quay màn hình (`screen`). Chế độ `stream` chỉ dùng để bổ sung dữ liệu khi không tiện để máy quay màn hình.
+- **Cập nhật 11/12/2026: thầy đọc thẳng luồng EarthCam giống chế độ `stream`, nên mọi phiên quay dữ liệu dùng `stream` (1280x720, 15 fps). Các ghi chú về quay màn hình bên dưới không còn áp dụng. Xem DATA_PLAN.md.**
+- ~~Đã chốt (06/10/2026): đầu vào lúc bảo vệ là video thầy tự quay màn hình.~~ Vì vậy dữ liệu train chủ yếu phải là video quay màn hình (`screen`). Chế độ `stream` chỉ dùng để bổ sung dữ liệu khi không tiện để máy quay màn hình.
 - Không biết trước thầy quay thế nào (độ phân giải, cửa sổ to hay nhỏ, có dính giao diện trình duyệt không). Cách đối phó:
   - Quay dữ liệu train ở **nhiều cỡ cửa sổ**: toàn màn hình, nửa màn hình, có và không có thanh trình duyệt.
   - Bật tăng cường co giãn (scale) và làm mờ, nén khi train.

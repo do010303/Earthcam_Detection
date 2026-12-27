@@ -45,14 +45,15 @@ if (-not (Test-Path .venv\Scripts\python.exe)) {
 }
 $vpy = ".\.venv\Scripts\python.exe"
 & $vpy -m pip install --upgrade pip
+& $vpy -m pip install -r requirements.txt
+if ($LASTEXITCODE -ne 0) { Write-Host "Cai thu vien loi (xem thong bao phia tren)." -ForegroundColor Red; exit 1 }
+# Cai torch CUDA SAU requirements: pip tu PyPI chi co ban CPU tren Windows va se de len ban CUDA.
 & $vpy -c "import torch, sys; sys.exit(0 if torch.cuda.is_available() else 1)" *> $null
 if ($LASTEXITCODE -ne 0) {
     Write-Host "Cai PyTorch CUDA (~2.5 GB, mat vai phut)..."
-    & $vpy -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cu124
+    & $vpy -m pip install --force-reinstall --no-deps torch==2.14.1 torchvision==0.29.1 --index-url https://download.pytorch.org/whl/cu130
     if ($LASTEXITCODE -ne 0) { Write-Host "Cai PyTorch loi (xem thong bao phia tren)." -ForegroundColor Red; exit 1 }
 }
-& $vpy -m pip install -r requirements.txt
-if ($LASTEXITCODE -ne 0) { Write-Host "Cai thu vien loi (xem thong bao phia tren)." -ForegroundColor Red; exit 1 }
 
 Step "5/6 Kiem tra thu vien va luat dem"
 & $vpy -c "import torch, ultralytics, cv2; ok=torch.cuda.is_available(); print('torch', torch.__version__, '| CUDA', ok, '|', torch.cuda.get_device_name(0) if ok else 'KHONG CO GPU'); print('ultralytics', ultralytics.__version__, '| opencv', cv2.__version__)"
