@@ -39,7 +39,7 @@ Script làm 6 bước, mất khoảng 10–20 phút, phần lâu nhất là tả
 2. ffmpeg: nếu chưa có, script tự cài rồi dừng lại. **Đóng PowerShell, mở lại, rồi chạy lại lệnh trên.**
 3. Tìm Python 3.10–3.12.
 4. Tạo `.venv`, cài PyTorch CUDA và thư viện.
-5. In phiên bản thư viện và chạy test luật đếm. Phải thấy **`CUDA True`** và **11 dòng `OK`**.
+5. In phiên bản thư viện và chạy test luật đếm. Phải thấy **`CUDA True`** và **14 dòng `OK`**.
 6. Chạy thử đếm 20 giây trên clip khảo sát bằng GPU. Phải thấy dòng có số đếm và tốc độ fps.
 
 Chạy lại script nhiều lần không sao: bước nào đã xong sẽ được bỏ qua.

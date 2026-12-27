@@ -14,7 +14,7 @@ Chuyển từ máy Linux bằng file zip: xem [WINDOWS_GUIDE.md](WINDOWS_GUIDE.m
    ```powershell
    powershell -ExecutionPolicy Bypass -File .\setup_windows.ps1
    ```
-   Script cài ffmpeg, tạo `.venv`, cài PyTorch CUDA và thư viện, chạy test luật đếm, rồi chạy thử 20 giây trên GPU. Phải thấy dòng `CUDA True` và 11 dòng `OK`.
+   Script cài ffmpeg, tạo `.venv`, cài PyTorch CUDA và thư viện, chạy test luật đếm, rồi chạy thử 20 giây trên GPU. Phải thấy dòng `CUDA True` và 14 dòng `OK`.
 
 Trước khi quay: cắm sạc, tắt chế độ ngủ, bật Do Not Disturb, tạm dừng Windows Update, Display scale 100%, Chrome toàn màn hình 1920x1080. Nếu video quay ra bị đen, tắt "Hardware acceleration" trong Chrome.
 

@@ -44,7 +44,7 @@ def rider_flags(person_boxes, wheel_boxes):
 def count_video(video, model="yolo26s.pt", tracker="configs/bytetrack.yaml", imgsz=960, conf=0.1,
                 device=None, half=False, start=0.0, end=None, stride=1, cam="songridan",
                 scene_file=None, out_dir=None, save_video=True, show=False, min_age=5,
-                relink=True, on_frame=None, quiet=False):
+                relink=True, on_frame=None, quiet=False, coast=True):
     from ultralytics import YOLO
 
     video = Path(video)
@@ -58,7 +58,7 @@ def count_video(video, model="yolo26s.pt", tracker="configs/bytetrack.yaml", img
     tracker = str(ROOT / tracker) if not Path(tracker).is_absolute() and (ROOT / tracker).exists() else str(tracker)
 
     counter = LineCounter(sc.A, sc.B, sc.band_px, sc.sign_to_direction, min_age=min_age,
-                          end_margin=sc.end_margin, relink=relink)
+                          end_margin=sc.end_margin, relink=relink, **({} if coast else {"coast_frames": 0}))
     out_dir = Path(out_dir or ROOT / "runs" / "count" / video.stem)
     out_dir.mkdir(parents=True, exist_ok=True)
     writer = None
@@ -148,7 +148,7 @@ def count_video(video, model="yolo26s.pt", tracker="configs/bytetrack.yaml", img
         "proc_fps": round(n_done / elapsed, 1) if elapsed else 0,
         "infer_ms_mean": round(float(np.mean(infer_ms)), 1) if infer_ms else None,
         "counts": counter.counts, "total": sum(counter.counts.values()),
-        "relinks": counter.n_relink, "foot_fixes": counter.n_trunc, "stopped_early": stopped, "scene": sc.source,
+        "relinks": counter.n_relink, "coasts": counter.n_coast, "foot_fixes": counter.n_trunc, "stopped_early": stopped, "scene": sc.source,
         "line_px": [list(map(round, sc.A)), list(map(round, sc.B))], "roi_px": list(sc.roi),
     }
     write_csv(out_dir / "events.csv", counter.events,
@@ -171,6 +171,7 @@ def add_common_args(ap):
     ap.add_argument("--cam", default="songridan")
     ap.add_argument("--min-age", type=int, default=5)
     ap.add_argument("--no-relink", action="store_true")
+    ap.add_argument("--no-coast", action="store_true", help="tat ngoai suy khi mat dau sat vach")
 
 
 def main():
@@ -188,7 +189,8 @@ def main():
     for v in list_videos(a.videos):
         out = Path(a.out) / (v.stem + a.tag) if a.out else ROOT / "runs" / "count" / (v.stem + a.tag)
         count_video(v, a.model, a.tracker, a.imgsz, a.conf, a.device, a.half, a.start, a.end, a.stride,
-                    a.cam, a.scene, out, not a.no_video, a.show, a.min_age, not a.no_relink)
+                    a.cam, a.scene, out, not a.no_video, a.show, a.min_age, not a.no_relink,
+                    coast=not a.no_coast)
 
 
 if __name__ == "__main__":

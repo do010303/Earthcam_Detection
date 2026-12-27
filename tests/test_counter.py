@@ -103,6 +103,34 @@ def test_nguoi_di_xe_khong_dem():
     assert sum(c.counts.values()) == 0
 
 
+def test_mat_dau_khi_dang_toi_vach_van_dem():
+    """Di toi vach roi bien mat o cach vach 12px (di vao vung mo), khong hien lai."""
+    c = make()
+    walk(c, 1, [100] * 8, range(140, 108, -4))
+    for k in range(8, 40):
+        c.update(k, k / 25, [])
+    assert c.counts == {"len": 1, "xuong": 0}, c.counts
+    assert c.n_coast == 1
+
+
+def test_dung_yen_roi_mat_dau_khong_dem():
+    c = make()
+    walk(c, 1, [100] * 12, [112] * 12)
+    for k in range(12, 60):
+        c.update(k, k / 25, [])
+    assert sum(c.counts.values()) == 0, c.counts
+
+
+def test_mat_dau_roi_hien_lai_id_moi_khong_dem_doi():
+    """Mat dau truoc vach, 4 khung sau hien lai voi ID moi van o phia cu roi cat vach."""
+    c = make()
+    walk(c, 1, [100] * 8, range(180, 148, -4))
+    walk(c, 2, [100] * 24, range(132, 36, -4), start=12)
+    for k in range(36, 80):
+        c.update(k, k / 25, [])
+    assert c.counts == {"len": 1, "xuong": 0}, c.counts
+
+
 if __name__ == "__main__":
     fails = 0
     for name, fn in list(globals().items()):

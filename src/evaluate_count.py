@@ -65,7 +65,7 @@ def main():
         if not (a.reuse and (rdir / "summary.json").exists()):
             count_video(v, a.model, a.tracker, a.imgsz, a.conf, a.device, a.half, stride=a.stride,
                         cam=a.cam, out_dir=rdir, save_video=a.save_video, min_age=a.min_age,
-                        relink=not a.no_relink)
+                        relink=not a.no_relink, coast=not a.no_coast)
         summ = json.loads((rdir / "summary.json").read_text(encoding="utf-8"))
         pred = read_csv(rdir / "events.csv")
         for d in summ["counts"]:
