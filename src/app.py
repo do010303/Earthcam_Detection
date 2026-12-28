@@ -145,6 +145,8 @@ class App(tk.Tk):
     # ------------------------------------------------------------ chon file, vach
     def pick(self):
         d = ROOT / "data" / "raw" / "songridan"
+        if not d.exists():
+            d = ROOT / "samples"  # chua quay gi: mo san thu muc video mau
         p = filedialog.askopenfilename(initialdir=d if d.exists() else ROOT, filetypes=[
             ("Video", "*.mkv *.mp4 *.avi *.mov *.webm *.ts"), ("Tất cả", "*.*")])
         if p:

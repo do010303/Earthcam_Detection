@@ -45,13 +45,21 @@ Cài đúng thì thấy 14 dòng `OK`.
 
 ## 4. Lấy video
 
-Quay 3 phút trực tiếp từ camera:
+**Có sẵn 3 video mẫu** trong thư mục `samples\`, mỗi video khoảng 3 phút. Muốn chạy thử ngay thì sang bước 5.
+
+| Video mẫu | Đếm tay: tới nhà hàng / về quán cà phê | Máy đếm |
+|---|---|---|
+| `mau_1_trua.mkv` | 1 / 1 | 1 / 1 |
+| `mau_2_sang.mkv` | 2 / 3 | 2 / 3 |
+| `mau_3_dem.mkv` (đông hơn, khó hơn) | 5 / 3 | 5 / 1 |
+
+Muốn video mới thì quay 3 phút trực tiếp từ camera:
 
 ```powershell
 .\.venv\Scripts\python.exe src\capture.py stream --cam songridan --minutes 3
 ```
 
-Video nằm trong `data\raw\songridan\`, tên file kết thúc bằng `_p01.mkv`. Đã có sẵn video thì bỏ qua bước này.
+Video nằm trong `data\raw\songridan\`, tên file kết thúc bằng `_p01.mkv`.
 
 ## 5. Đếm
 
@@ -59,7 +67,7 @@ Video nằm trong `data\raw\songridan\`, tên file kết thúc bằng `_p01.mkv`
 .\.venv\Scripts\python.exe src\app.py
 ```
 
-1. **Chọn video**.
+1. **Chọn video** (video mẫu nằm trong `samples\`).
 2. Chọn **Weight**. Mặc định đã là model train cho camera này, thường không cần đổi.
 3. Bấm **ĐẾM**. Lần đầu mất 10–20 giây để nạp model.
 
@@ -139,6 +147,6 @@ Các file chính:
 - `src/app.py`, `src/player.py`: giao diện đếm và phần phát lại (tua, đổi tốc độ, không ảnh hưởng số đếm).
 - `configs/line_songridan.json`: vạch A-B, vùng detect, vùng trễ, tên chiều. `configs/bytetrack.yaml`, `configs/botsort.yaml`: tracker.
 
-Video chỉ dùng cho mục đích học tập, không phát tán lại.
+Video trong `samples/` trích từ camera EarthCam Songridan-gil, chỉ dùng để chạy thử cho mục đích học tập.
 
 </details>

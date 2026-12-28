@@ -3,6 +3,7 @@ data/
 runs/
 *.mkv
 *.mp4
+!samples/*.mkv
 *.pt
 *.onnx
 *.engine
