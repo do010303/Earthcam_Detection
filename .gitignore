@@ -9,3 +9,8 @@ runs/
 __pycache__/
 .venv/
 venv/
+
+# file rieng tren may, khong dua len git
+CLAUDE.md
+EARTHCAM_LINUX.md
+report/

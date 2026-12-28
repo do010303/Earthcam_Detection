@@ -1,4 +1,4 @@
-"""Gan nhan so bo bang model lon (PLAN.md muc 4.3), roi sua tay bang label_fix.py.
+"""Gan nhan so bo bang model lon, roi sua tay bang label_fix.py.
 
   python src/autolabel.py data\\frames                     # moi phien chua co nhan
   python src/autolabel.py data\\frames --model yolo26x.pt --imgsz 1280 --overwrite

@@ -1,4 +1,4 @@
-"""Bang toc do cac phien ban model (PLAN.md muc 6): Params, GFLOPs, do tre, FPS.
+"""Bang toc do cac phien ban model: Params, GFLOPs, do tre, FPS.
 
   python src/benchmark.py runs\\train\\s960\\weights\\best.pt runs\\train\\n960\\weights\\best.pt --video clip.mkv
   python src/benchmark.py best.pt --video clip.mkv --formats pt,half,onnx,engine

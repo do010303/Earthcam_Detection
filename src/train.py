@@ -1,4 +1,4 @@
-"""Fine-tune YOLO tren du lieu camera (PLAN.md muc 5). GPU 6GB: batch 8 o imgsz 960.
+"""Fine-tune YOLO tren du lieu camera. GPU 6GB: batch 8 o imgsz 960.
 
   python src/train.py --model yolo26s.pt --imgsz 960 --name s960
   python src/train.py --model yolo26n.pt --imgsz 960 --name n960
@@ -53,7 +53,7 @@ def main():
         optimizer=a.optimizer, lr0=0.01, lrf=0.01, momentum=0.937, weight_decay=0.0005,
         cos_lr=True, warmup_epochs=3,
         single_cls=True,
-        # tang cuong (PLAN.md 4.4): anh sang, co gian (cua so thay quay to/nho), lat ngang
+        # tang cuong: anh sang, co gian (cua so thay quay to/nho), lat ngang
         hsv_h=0.015, hsv_s=0.6, hsv_v=0.5, scale=0.5, translate=0.1, fliplr=0.5, degrees=0.0,
         mosaic=1.0, close_mosaic=10, mixup=0.0,
         plots=True, seed=0, deterministic=False,

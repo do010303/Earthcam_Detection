@@ -139,6 +139,6 @@ Các file chính:
 - `src/app.py`, `src/player.py`: giao diện đếm và phần phát lại (tua, đổi tốc độ, không ảnh hưởng số đếm).
 - `configs/line_songridan.json`: vạch A-B, vùng detect, vùng trễ, tên chiều. `configs/bytetrack.yaml`, `configs/botsort.yaml`: tracker.
 
-Kế hoạch ban đầu của project: [PLAN.md](PLAN.md). Video chỉ dùng cho mục đích học tập, không phát tán lại.
+Video chỉ dùng cho mục đích học tập, không phát tán lại.
 
 </details>

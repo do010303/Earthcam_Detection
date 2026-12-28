@@ -5,7 +5,7 @@
   python src/make_dataset.py --degrade 0.3                     # them 30% anh train bi lam xau
 
 --degrade: tao them ban sao anh train da thu nho roi phong to lai, nen JPEG manh, lam mo nhe
--> gia lap video thay quay man hinh o do phan giai/chat luong thap hon (PLAN.md 2.3, 4.4).
+-> gia lap video thay quay man hinh o do phan giai/chat luong thap hon.
 Chi lay anh co file nhan (da autolabel/sua). Phien trong data/count_clips/sessions.txt bi loai.
 Windows: dung hard link (khong can quyen admin), khong duoc thi copy.
 """

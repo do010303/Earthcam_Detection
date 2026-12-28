@@ -1,4 +1,4 @@
-"""Cham sai so dem tren bo clip dem (PLAN.md muc 7).
+"""Cham sai so dem tren bo clip dem.
 
   python src/evaluate_count.py data\\count_clips --model runs\\train\\s960\\weights\\best.pt --name s960
   python src/evaluate_count.py data\\count_clips --model yolo26s.pt --name coco_s   # baseline

@@ -7,7 +7,7 @@ Chuot: keo chuot trai = ve box moi     click phai vao box = xoa box
 Phim:  d / SPACE = anh sau (tu luu)    a = anh truoc     z = hoan tac
        c = xoa het box trong anh       h = an/hien box   q = luu va thoat
 Anh da xem duoc ghi vao done.txt; lan sau mo lai se bo qua (tru khi --all).
-Quy uoc (PLAN.md 4.3): chi nguoi di bo; ve ca nguoi bi che mot phan; khong ve nguoi ngoi tren xe.
+Quy uoc: chi nguoi di bo; ve ca nguoi bi che mot phan; khong ve nguoi ngoi tren xe.
 """
 import argparse
 from pathlib import Path

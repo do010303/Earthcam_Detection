@@ -1,4 +1,4 @@
-"""Luat dem cat vach (PLAN.md muc 3.4). Thuan Python, khong phu thuoc YOLO.
+"""Luat dem cat vach. Thuan Python, khong phu thuoc YOLO.
 
 Moi track duoc dem toi da MOT lan, theo chieu cua lan cat vach dau tien, khi:
   1. phia (dau tich co huong) cua diem chan P doi tu phia da xac nhan sang phia doi dien,
