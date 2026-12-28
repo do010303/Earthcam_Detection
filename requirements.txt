@@ -3,6 +3,7 @@
 ultralytics>=8.4
 opencv-python
 numpy
+pillow              # hien video trong app.py
 lap                 # ByteTrack ghep cap (Hungarian)
 onnx
 onnxslim

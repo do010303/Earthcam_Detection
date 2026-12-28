@@ -59,10 +59,28 @@ Video nằm trong `data\raw\songridan\`, tên file kết thúc bằng `_p01.mkv`
 .\.venv\Scripts\python.exe src\app.py
 ```
 
-1. Bấm **Chon video**, chọn file video.
-2. **Video quay bằng bước 4: bỏ qua nút Dat vach**, vạch có sẵn đã đúng chỗ. Chỉ khi video là **quay màn hình** (có viền hoặc thanh trình duyệt) mới bấm **Dat vach**: kéo chuột khoanh **toàn bộ khung hình camera** (không khoanh riêng chỗ vạch qua đường), ENTER, kiểm tra vạch đỏ nằm giữa vạch qua đường, rồi ENTER lần nữa để lưu.
-3. Bấm **Dem**. Nếu app hỏi "Video nay chua co vach rieng", chọn **Yes** với video quay bằng bước 4.
-4. Chờ chạy xong, số đếm từng chiều hiện trong app. Trong cửa sổ video: phím cách để tạm dừng, `q` để dừng hẳn.
+1. **Chọn video**.
+2. Chọn **Weight**. Mặc định đã là model train cho camera này, thường không cần đổi.
+3. Bấm **ĐẾM**. Lần đầu mất 10–20 giây để nạp model.
+
+Không cần đặt vạch hay chọn khung: camera cố định nên vạch đã có sẵn.
+
+Trong lúc đếm hoặc sau khi đếm xong, có thể xem lại thoải mái, số đếm không thay đổi:
+
+| Muốn | Nút | Phím |
+|---|---|---|
+| Dừng / phát tiếp | Dừng hình / Phát tiếp | phím cách |
+| Lùi, tới 1 giây | ◀ 1s, 1s ▶ | ← → |
+| Lùi, tới 2 giây | ◀◀ 2s, 2s ▶▶ | Shift + ← → |
+| Xem nhanh, chậm | 0.5x 1x 2x 4x | 1, 2, 4 |
+
+Chỉ xem được tới chỗ máy đã đếm. Bấm 4x lúc máy đang đếm thì tốc độ xem bị giới hạn bởi tốc độ đếm của máy.
+
+**Cài đặt thêm** (bình thường không cần mở):
+
+- **Chỉ đếm từ giây … đến giây …**: chỉ đếm một đoạn của video. Để trống là đếm cả video.
+- **FP16**: cho card NVIDIA tính bằng số 16 bit thay vì 32 bit để chạy nhanh hơn, đỡ tốn bộ nhớ. Cứ để bật.
+- **Đặt vạch**: chỉ dùng khi video là **quay màn hình** có dính viền hoặc thanh trình duyệt. Kéo chuột khoanh toàn bộ khung hình camera, ENTER, kiểm tra vạch đỏ nằm giữa vạch qua đường, ENTER lần nữa để lưu.
 
 Muốn chạy bằng lệnh thay cho app:
 
@@ -72,7 +90,7 @@ Muốn chạy bằng lệnh thay cho app:
 
 ## 6. Xem kết quả
 
-Bấm **Mo thu muc ket qua**, hoặc mở `runs\count\<tên video>\`:
+Bấm **Mở thư mục kết quả**, hoặc mở `runs\count\<tên video>\`:
 
 | File | Nội dung |
 |---|---|
@@ -88,6 +106,6 @@ Bấm **Mo thu muc ket qua**, hoặc mở `runs\count\<tên video>\`:
 |---|---|
 | `Chua co ffmpeg/ffprobe trong PATH` | Đóng PowerShell, mở lại. Vẫn lỗi thì chạy lại `winget install Gyan.FFmpeg` |
 | `CUDA False` | Cập nhật driver NVIDIA rồi chạy lại `setup_windows.ps1` |
-| Vạch đỏ nằm sai chỗ | Xoá file `<tên video>.mkv.scene.json` nằm cạnh video để dùng lại vạch mặc định |
+| Vạch đỏ nằm sai chỗ | Cài đặt thêm → **Về vạch mặc định**, rồi đếm lại |
 | `Camera dang offline` | Camera đang tắt, thử lại sau hoặc dùng video có sẵn |
 | Hết bộ nhớ GPU (`CUDA out of memory`) | Tắt bớt phần mềm đang dùng card đồ họa rồi chạy lại |

@@ -44,12 +44,13 @@ Trước khi quay: cắm sạc, tắt chế độ ngủ, bật Do Not Disturb, t
 - `src/common.py`: cấu hình cảnh (vùng video, vạch, vùng detect), đọc video, vẽ.
 - `src/counter.py`: **luật đếm cắt vạch** (lõi). Test ở `tests/test_counter.py`.
 - `src/run.py`: cắt vùng detect, chạy YOLO, ByteTrack, đếm, ghi video kết quả, `events.csv` và `summary.json`.
+- `src/app.py`, `src/player.py`: giao diện đếm và phần phát lại (tua, đổi tốc độ, không ảnh hưởng số đếm).
 - `configs/line_songridan.json`: vạch A-B, vùng detect, vùng trễ, tên chiều. `configs/bytetrack.yaml`, `configs/botsort.yaml`: tracker.
 
 ## 4. Lúc bảo vệ
 
-1. Mở `python src/app.py`, chọn video thầy quay.
-2. Bấm **Đặt vạch**, kéo chọn vùng video EarthCam (bỏ thanh trình duyệt), kiểm tra vạch rồi bấm ENTER.
-3. Điền đoạn cần đếm, bấm **Đếm**. Kết quả có số đếm từng chiều, video có vẽ, `events.csv` ghi thời điểm từng lượt để đối chiếu với số đếm tay của thầy.
+1. Mở `python src/app.py`, chọn video, chọn weight, bấm **ĐẾM**. Video lấy thẳng từ camera dùng vạch có sẵn, không cần đặt vạch.
+2. Chỉ khi video là quay màn hình có dính thanh trình duyệt: **Cài đặt thêm** → **Đặt vạch**, khoanh toàn bộ khung hình camera, ENTER, kiểm tra vạch rồi ENTER.
+3. Tua lùi, đổi tốc độ 1x 2x 4x ngay trong cửa sổ để đối chiếu; `events.csv` ghi thời điểm từng lượt.
 
 Video chỉ dùng cho mục đích học tập, không phát tán lại.

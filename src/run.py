@@ -41,10 +41,35 @@ def rider_flags(person_boxes, wheel_boxes):
     return flags
 
 
+def result_items(dets, counter):
+    """[(id, box, mau)] cua mot frame: xanh = da dem, cam = chua dem, xam = nguoi tren xe."""
+    items = []
+    for (rid, box, rider) in dets:
+        st = counter.state_of(rid)
+        color = (160, 160, 160) if rider else ((0, 200, 0) if st and st.counted else (0, 165, 255))
+        items.append((st.tid if st else rid, [int(v) for v in box], color,
+                      (int((box[0] + box[2]) / 2), int(box[3]))))
+    return items
+
+
+def draw_result(vis, sc, items, trails, counts, flash, t_sec):
+    """Ve box, ID, vet di (trails: id -> cac diem chan gan nhat), vach va so dem len frame."""
+    for (tid, bx, color, _) in items:
+        cv2.rectangle(vis, tuple(bx[:2]), tuple(bx[2:]), color, 2)
+        cv2.putText(vis, str(tid), (bx[0], bx[1] - 4), cv2.FONT_HERSHEY_SIMPLEX, 0.5, color, 2)
+        tr = trails.get(tid, ())
+        if len(tr) > 1:
+            cv2.polylines(vis, [np.array(tr, np.int32)], False, color, 1)
+    draw_scene(vis, sc, counts, flash=flash)
+    cv2.putText(vis, f"t={t_sec:7.1f}s", (vis.shape[1] - 170, 28), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (255, 255, 255), 2)
+    return vis
+
+
 def count_video(video, model="yolo26s.pt", tracker="configs/bytetrack.yaml", imgsz=960, conf=0.1,
                 device=None, half=False, start=0.0, end=None, stride=1, cam="songridan",
                 scene_file=None, out_dir=None, save_video=True, show=False, min_age=5,
-                relink=True, on_frame=None, quiet=False, coast=True):
+                relink=True, on_frame=None, quiet=False, coast=True, on_result=None):
+    """on_result(t, items, counts, flash) goi sau moi frame (app.py dung de phat lai); tra ve False = dung."""
     from ultralytics import YOLO
 
     video = Path(video)
@@ -97,22 +122,16 @@ def count_video(video, model="yolo26s.pt", tracker="configs/bytetrack.yaml", img
             flash_until = i + int(fps / 3)
         n_done += 1
 
+        items = result_items(dets, counter)
+        if on_result and on_result(t_sec, items, dict(counter.counts), i <= flash_until) is False:
+            stopped = True
+            break
         vis = None
         if writer is not None or show or on_frame:
             vis = frame.copy()
-            for (rid, box, rider) in dets:
-                st = counter.state_of(rid)
-                tid = st.tid if st else rid
-                color = (160, 160, 160) if rider else ((0, 200, 0) if st and st.counted else (0, 165, 255))
-                bx = [int(v) for v in box]
-                cv2.rectangle(vis, tuple(bx[:2]), tuple(bx[2:]), color, 2)
-                cv2.putText(vis, str(tid), (bx[0], bx[1] - 4), cv2.FONT_HERSHEY_SIMPLEX, 0.5, color, 2)
-                tr = trails.setdefault(tid, deque(maxlen=30))
-                tr.append((int((box[0] + box[2]) / 2), int(box[3])))
-                if len(tr) > 1:
-                    cv2.polylines(vis, [np.array(tr, np.int32)], False, color, 1)
-            draw_scene(vis, sc, counter.counts, flash=i <= flash_until)
-            cv2.putText(vis, f"t={t_sec:7.1f}s", (W - 170, 28), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (255, 255, 255), 2)
+            for (tid, _, _, foot) in items:
+                trails.setdefault(tid, deque(maxlen=30)).append(foot)
+            draw_result(vis, sc, items, trails, counter.counts, i <= flash_until, t_sec)
             if writer is not None:
                 writer.write(vis)
             if on_frame:
