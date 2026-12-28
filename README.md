@@ -1,5 +1,7 @@
 # Earthcam Detection
 
+**Chỉ cần chạy chương trình: xem [HUONG_DAN_CHAY.md](HUONG_DAN_CHAY.md).**
+
 Project môn Trí tuệ nhân tạo và ứng dụng: đếm số người đi bộ đi qua vạch qua đường trên camera EarthCam Songridan-gil (Seoul), có phân biệt chiều. Đầu vào là **video quay màn hình**. Kế hoạch đầy đủ ở [PLAN.md](PLAN.md).
 
 Máy chạy chính là **Windows**. Tất cả lệnh dưới đây gõ trong PowerShell, tại thư mục project, sau khi đã chạy `.\.venv\Scripts\activate`.

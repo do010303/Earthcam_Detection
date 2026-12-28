@@ -41,6 +41,7 @@ CAMS = json.loads((ROOT / "configs" / "cameras.json").read_text(encoding="utf-8"
 UA = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/126 Safari/537.36")
 HDRS = "Referer: https://www.earthcam.com/\r\nOrigin: https://www.earthcam.com\r\n"
+MIN_PART_S = 15      # con thieu it hon ngan nay giay thi thoi, khong noi them doan _p02 vai giay
 
 
 def stream_url(cam):
@@ -179,7 +180,7 @@ def cmd_stream(a):
     base, meta = session_paths(a.cam, "stream", a.tag)
     total = a.minutes * 60
     t0, part, files, stopped = time.time(), 0, {}, False
-    while not stopped and total - (time.time() - t0) > 3 and part < 20:
+    while not stopped and (part == 0 or total - (time.time() - t0) > MIN_PART_S) and part < 20:
         part += 1
         out = Path(f"{base}_p{part:02d}.mkv")
         remain = int(total - (time.time() - t0))
