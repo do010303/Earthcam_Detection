@@ -88,7 +88,7 @@ Chỉ xem được tới chỗ máy đã đếm. Bấm 4x lúc máy đang đếm
 
 - **Chỉ đếm từ giây … đến giây …**: chỉ đếm một đoạn của video. Để trống là đếm cả video.
 - **FP16**: cho card NVIDIA tính bằng số 16 bit thay vì 32 bit để chạy nhanh hơn, đỡ tốn bộ nhớ. Cứ để bật.
-- **Đặt vạch**: chỉ dùng khi video là **quay màn hình** có dính viền hoặc thanh trình duyệt. Kéo chuột khoanh toàn bộ khung hình camera, ENTER, kiểm tra vạch đỏ nằm giữa vạch qua đường, ENTER lần nữa để lưu.
+- **Video quay màn hình: khoanh vùng camera**: chỉ dùng khi video là quay màn hình có dính viền hoặc thanh trình duyệt. Kéo chuột khoanh toàn bộ khung hình camera, ENTER, kiểm tra vạch đỏ nằm giữa vạch qua đường, ENTER lần nữa để lưu.
 
 Muốn chạy bằng lệnh thay cho app:
 

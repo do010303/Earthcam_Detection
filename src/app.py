@@ -123,7 +123,7 @@ class App(tk.Tk):
         ttk.Label(self.more, text="(để trống = cả video)").pack(side="left")
         ttk.Checkbutton(self.more, text="FP16 (nhanh hơn)", variable=self.half).pack(side="left", padx=8)
         ttk.Checkbutton(self.more, text="Lưu video kết quả", variable=self.save).pack(side="left")
-        ttk.Button(self.more, text="Đặt vạch (chỉ cho video quay màn hình)", command=self.scene).pack(side="left", padx=8)
+        ttk.Button(self.more, text="Video quay màn hình: khoanh vùng camera", command=self.scene).pack(side="left", padx=8)
         ttk.Button(self.more, text="Về vạch mặc định", command=self.reset_scene).pack(side="left")
 
         for key, fn in (("<space>", self.toggle), ("<Left>", lambda: self.jump(-1)), ("<Right>", lambda: self.jump(1)),
